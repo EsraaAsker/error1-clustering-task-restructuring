@@ -1,5 +1,7 @@
 # Error-1 Clustering and Task Restructuring
 
+![tests](https://github.com/EsraaAsker/error1-clustering-task-restructuring/actions/workflows/tests.yml/badge.svg)
+
 A negative result, kept because the negative is the finding.
 
 In the KneE-PAD squat data, Error-1 is the class that models lose: in the three-class task its recall falls to about 60% while Correct and Error-2 stay above 93%. This study asks whether that overlap can be resolved by regrouping the task in a reproducible, data-driven way, instead of changing the model or rewriting the labels.
@@ -61,3 +63,11 @@ python src/run_error1_clustering_restructuring.py
 ```
 
 Set `KNEEPAD_ROOT` to the folder holding the feature matrix, or edit `BASE` at the top of the script. Raw data and the feature matrix are not redistributed here; the derived artifacts above are.
+
+## Tests
+
+```bash
+python -m pytest -q
+```
+
+Five tests check that the script parses and reads `KNEEPAD_ROOT` without a machine-specific path, that the confusion matrices account for all 1,058 trials, that the four task formulations are present with mean and standard deviation for every metric, that the paired Wilcoxon table has the three comparisons by three metrics with valid p-values, and that the fold assignment covers 20 folds without splitting a trial. CI runs them on every push.
