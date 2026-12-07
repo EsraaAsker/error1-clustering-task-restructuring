@@ -1,5 +1,5 @@
 from pathlib import Path
-import json, random, warnings
+import os, json, random, warnings
 import numpy as np, pandas as pd
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
@@ -9,7 +9,7 @@ from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score, c
 from scipy.stats import wilcoxon
 warnings.filterwarnings('ignore')
 SEED=20260829; random.seed(SEED); np.random.seed(SEED)
-BASE=Path('/home/ubuntu/work'); IN=BASE/'final_raw_windows'/'raw_generic_window_features_2p0s.csv'; OUT=BASE/'final_error1_clustering_restructuring'; OUT.mkdir(exist_ok=True)
+BASE=Path(os.environ.get('KNEEPAD_ROOT','/home/ubuntu/work')); IN=BASE/'final_raw_windows'/'raw_generic_window_features_2p0s.csv'; OUT=BASE/'final_error1_clustering_restructuring'; OUT.mkdir(exist_ok=True)
 ORIG=[0,1,2]; NAMES=['Squat Correct','Squat Error-1','Squat Error-2']
 # Read only the final Squat subset; all other labels are excluded from this diagnostic task.
 df=pd.read_csv(IN); df=df[df.class_id.isin(ORIG)].copy(); df['trial_id']=df.trial_id.astype(str)
